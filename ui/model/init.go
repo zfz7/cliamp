@@ -1,6 +1,7 @@
 package model
 
 import (
+	"os"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -33,6 +34,7 @@ func applyThemeAll(t theme.Theme) {
 // also reads. Each can be nil.
 func New(p player.Engine, pl *playlist.Playlist, providers []provider.Entry, defaultProvider string, localProv playlist.Provider, favs *favorites.Store, hist *history.Store, themes []theme.Theme, pluginMgr *plugin.Manager, cs ConfigSaver) Model {
 	m := Model{
+		providerColumns:  os.Getenv("CLIAMP_PROVIDER_COLUMNS") == "1",
 		caches:           &renderCaches{},
 		rt:               newRuntimeServices(),
 		player:           p,

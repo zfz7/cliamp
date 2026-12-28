@@ -1377,7 +1377,10 @@ func (m Model) renderProviderList() string {
 				lines = append(lines, dimStyle.Render(fmt.Sprintf("  %d/%d playlists", len(m.provSearch.results), len(m.provPane.lists))))
 			}
 		}
-	} else {
+	} else if m.providerColumns && !m.provPane.picking {
+		lines = m.renderProviderColumns(sl, visibleBudget)
+	}
+	if !m.provSearch.active && lines == nil {
 		scroll := max(0, m.provPane.scroll)
 		if scroll >= len(m.provPane.lists) {
 			scroll = max(0, len(m.provPane.lists)-1)

@@ -594,6 +594,8 @@ type Model struct {
 	// Full-screen visualizer mode (Shift+V)
 	fullVis bool
 
+	providerColumns bool // opt-in responsive provider list
+
 	autoPlay       bool   // start playing immediately on launch
 	welcomePath    string // first-launch welcome track: plays once, then stops
 	lowPower       bool   // lower UI/render cadences in low-power mode

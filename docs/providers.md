@@ -2,6 +2,8 @@
 
 cliamp includes local music, streams and links, radio, podcasts, Spotify, Navidrome, Jellyfin, Emby and Plex. Run `cliamp setup` to configure a native service.
 
+To try responsive columns, start cliamp with `CLIAMP_PROVIDER_COLUMNS=1 cliamp`. The provider list fits up to three sections across and returns to a single list on narrow screens. Down moves through each column from top to bottom, then continues at the top of the next column. Filtering keeps the original list order.
+
 The following providers ship as independent WebAssembly files. Each one has a repository in the [cliamp organization](https://github.com/cliamp) on GitHub.
 Each repository includes source, tests, setup instructions and an installable file.
 You install plugins at your own risk. Review the source and permissions before you approve a plugin.
