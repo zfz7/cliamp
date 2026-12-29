@@ -212,6 +212,10 @@ func (m *Model) handleSearchOverlayResultsKey(msg tea.KeyPressMsg) tea.Cmd {
 			}
 		}
 	case "esc", "backspace":
+		if m.searchOverlay.fromHome {
+			m.closeSearchOverlay()
+			return nil
+		}
 		m.invalidateSearchOverlayAlbumRequest()
 		nextRequest(&m.requests.searchOverlayLists)
 		m.searchOverlay.loading = false

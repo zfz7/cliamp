@@ -50,11 +50,16 @@ func (m Model) renderProviderColumns(sl provider.SectionedList, budget int) []st
 
 	// Fill down before moving right so Down follows the original list order.
 	// Give any extra sections to the leftmost columns.
+	last, _ := m.homeAction(lists[len(lists)-1].ID)
 	var columns [3][]section
 	cursorRow, height := 0, 0
 	for j := range used {
 		remaining := used - j
 		n := (len(sections) + remaining - 1) / remaining
+		// Keep the episode preview with its shows when both fit in the last column.
+		if remaining == 2 && len(sections) >= 3 && last.Media != nil && !last.Media.IsPodcastShow() {
+			n = len(sections) / 2
+		}
 		columns[j], sections = sections[:n], sections[n:]
 		h := 0
 		for _, group := range columns[j] {

@@ -614,7 +614,11 @@ func (m Model) searchOverlayHeaderLine() string {
 		if m.searchOverlay.confirmReplace {
 			return sepHeader("Replace playlist?", m.layout.panelWidth)
 		}
-		return sepHeaderN("Results", m.searchOverlay.cursor+1, len(m.searchOverlay.results), m.layout.panelWidth)
+		title := "Results"
+		if m.searchOverlay.fromHome {
+			title = fieldText(m.searchOverlay.request)
+		}
+		return sepHeaderN(title, m.searchOverlay.cursor+1, len(m.searchOverlay.results), m.layout.panelWidth)
 	case searchOverlayPlaylist:
 		return sepHeaderN("Add to Playlist", m.searchOverlay.cursor+1, len(m.searchOverlay.playlists)+1, m.layout.panelWidth)
 	case searchOverlayNewName:
@@ -653,6 +657,8 @@ func (m Model) renderSearchOverlayBody() string {
 				noun = albumNoun(m.searchOverlay.results[i])
 			}
 			body = bodyLines([]string{loadingLine("Loading " + noun + "…")}, bodyBudget)
+		case m.searchOverlay.fromHome && m.searchOverlay.loading && len(m.searchOverlay.results) == 0:
+			body = bodyLines([]string{loadingLine("Loading…")}, bodyBudget)
 		case len(m.searchOverlay.results) == 0:
 			body = bodyLines(append([]string{dimStyle.Render("  No results")}, m.localSearchScope()...), bodyBudget)
 		default:

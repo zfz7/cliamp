@@ -42,7 +42,30 @@ func (p *SpotifyProvider) ShowEpisodes(ctx context.Context, show playlist.Track,
 }
 
 func (p *SpotifyProvider) showEpisodesPage(ctx context.Context, id, name string, offset int) ([]playlist.Track, int, error) {
-	q := url.Values{"limit": {strconv.Itoa(spotifyTrackPageSize)}, "offset": {strconv.Itoa(offset)}}
+	items, next, err := p.episodeItems(ctx, id, offset, spotifyTrackPageSize)
+	if err != nil {
+		return nil, 0, err
+	}
+	var rows []playlist.Track
+	for _, item := range items {
+		if item != nil && item.ID != "" {
+			rows = append(rows, episodeTrack(item, name))
+		}
+	}
+	return rows, next, nil
+}
+
+func episodeTrack(item *spotifyItem, name string) playlist.Track {
+	item.Type = "episode"
+	item.Show.Name = name
+	if item.URI == "" {
+		item.URI = "spotify:episode:" + item.ID
+	}
+	return trackFromItem(item)
+}
+
+func (p *SpotifyProvider) episodeItems(ctx context.Context, id string, offset, limit int) ([]*spotifyItem, int, error) {
+	q := url.Values{"limit": {strconv.Itoa(limit)}, "offset": {strconv.Itoa(offset)}}
 	resp, err := p.webAPI(ctx, "GET", "/v1/shows/"+url.PathEscape(id)+"/episodes", q)
 	if err != nil {
 		return nil, 0, fmt.Errorf("spotify: load episodes: %w", err)
@@ -54,20 +77,8 @@ func (p *SpotifyProvider) showEpisodesPage(ctx context.Context, id, name string,
 	if err := decodeBody(resp, &page); err != nil {
 		return nil, 0, fmt.Errorf("spotify: parse episodes: %w", err)
 	}
-	var rows []playlist.Track
-	for _, item := range page.Items {
-		if item == nil || item.ID == "" {
-			continue
-		}
-		item.Type = "episode"
-		item.Show.Name = name
-		if item.URI == "" {
-			item.URI = "spotify:episode:" + item.ID
-		}
-		rows = append(rows, trackFromItem(item))
-	}
 	if page.Next != "" && len(page.Items) > 0 {
-		return rows, offset + len(page.Items), nil
+		return page.Items, offset + len(page.Items), nil
 	}
-	return rows, 0, nil
+	return page.Items, 0, nil
 }

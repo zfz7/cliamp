@@ -22,6 +22,7 @@ func (m *Model) handlePlaylistsLoaded(msg playlistsLoadedMsg) tea.Cmd {
 	m.provPane.listErr = nil
 	if msg.err != nil {
 		if errors.Is(msg.err, playlist.ErrNeedsAuth) {
+			m.ensureRuntime().home = providerHome{}
 			m.deleteProviderLists(m.provider.Name())
 			m.provPane.signIn = true
 			m.err = nil
@@ -43,6 +44,9 @@ func (m *Model) handlePlaylistsLoaded(msg playlistsLoadedMsg) tea.Cmd {
 	}
 	if m.plManager.visible && m.localManagerInline() {
 		m.applyLocalCounts(msg.playlists)
+	}
+	if source, ok := m.homeSource(); ok && len(msg.playlists) > 0 {
+		return m.fetchHome(source, false)
 	}
 	if cmd := m.maybeFetchRadioListeners(); cmd != nil {
 		return tea.Batch(cmd, m.startCatalogLoading())

@@ -131,6 +131,9 @@ func (m *Model) providerRow(p playlist.PlaylistInfo, selected bool) string {
 	} else if m.activeProviderPlaylistID != "" || m.loadedPlaylist != "" {
 		label = "  " + label
 	}
+	if row, ok := m.homeAction(p.ID); ok && row.Detail != "" {
+		label = alignedRow(label, dimStyle.Render(fieldText(row.Detail)), m.layout.panelWidth-2)
+	}
 	return m.cursorLine(label, selected)
 }
 
@@ -1143,6 +1146,9 @@ func (m Model) renderPlaylistHeader() string {
 	}
 	if m.focus == focusProvider {
 		label := fieldText(m.provider.Name()) + " / Playlists"
+		if _, ok := m.homeSource(); ok {
+			label = fieldText(m.provider.Name()) + " / Home"
+		}
 		_, catalog := provider.As[provider.CatalogSearcher](m.provider)
 		switch {
 		case m.provSearch.active && catalog:

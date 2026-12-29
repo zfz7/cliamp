@@ -251,6 +251,14 @@ shows a warning. To fix a scope error, run `cliamp spotify reset` and sign in
 again. A like that you add in the Spotify app does not appear as a favorite in
 cliamp. Episodes stay local favorites only.
 
+## Spotify Home
+
+Run `CLIAMP_PROVIDER_COLUMNS=1 cliamp --provider spotify` to try Home. On wide terminals, Library and Albums appear on the left, Playlists in the middle, and Podcasts and Latest Episodes on the right. Narrow terminals stack the sections. Your own playlists appear before followed playlists.
+
+Use `Enter` to open a collection and `Esc` to go back. Library includes Your Music, Recently Played (up to 50 tracks from Spotify), Top Tracks, Top Artists, Followed Artists and Saved Episodes. Open an artist to browse albums and tracks. Spotify's listening history excludes podcast episodes.
+
+Open a saved show under Podcasts to browse its episodes. Latest Episodes shows one title and release date per row. Press `Enter` to play the selected episode. This preview checks the first five episodes of each saved show in the background and lists up to ten playable episodes by release date. It makes one extra request per show and can be incomplete if Spotify limits requests or the one-minute load times out. While you stay on the provider, cliamp reuses successful podcast results for five minutes. Press `Ctrl+R` to refresh.
+
 ## Podcasts
 
 Press `Ctrl+F` to search Spotify for a show or episode. Under **Tracks**, matching episodes appear alongside songs. Under **Podcasts**, press `Enter` on a show to browse its episodes. More episodes load automatically as you scroll. Press `Backspace` to return to the search results. Press `Enter` on an episode to play it. Playlists can include both songs and episodes.

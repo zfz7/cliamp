@@ -502,6 +502,8 @@ type searchOverlayState struct {
 	scroll  int
 	loading bool
 	visible bool
+
+	fromHome bool // Back returns to the provider pane instead of search input.
 	// albumLoading is separate from loading so the results screen can say an
 	// album is being expanded without claiming so during the playlist fetch.
 	albumLoading bool

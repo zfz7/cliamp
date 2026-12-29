@@ -365,8 +365,8 @@ Tidal, iBroadcast, Bandcamp, Mixcloud, Podcasts, and YouTube Music. Artist and a
 screens exist only where the provider implements them: Navidrome, Lyrion,
 Jellyfin, Emby, Audiobookshelf, Qobuz, Tidal, iBroadcast, Bandcamp, and Mixcloud. Podcasts
 reuses those screens for categories and shows. Plex reuses them for album
-collections and their albums. Spotify and YouTube Music have no artist or album
-screens. Their playlists appear in the provider pane, as do the playlists and
+collections and their albums. Spotify offers artist and album browsing through [Spotify Home](spotify.md#spotify-home).
+YouTube Music has no artist or album screens. Their playlists appear in the provider pane, as do the playlists and
 albums of Plex, Jellyfin and Emby and the saved albums of Spotify. `N` shows a menu of the browse
 modes first. A provider with 1 mode, such as Radio, Podcasts or Plex, opens its
 list at once.

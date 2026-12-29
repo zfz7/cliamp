@@ -27,6 +27,7 @@ const radioListenersTTL = 5 * time.Minute
 
 // resetProviderNav resets provider navigation and search state to the top.
 func (m *Model) resetProviderNav() {
+	m.ensureRuntime().home = providerHome{}
 	nextRequest(&m.requests.provider)
 	m.closeChatPicker()
 	m.nextTracksRequest()
@@ -227,6 +228,9 @@ func (m *Model) replaceProviderLists(lists []playlist.PlaylistInfo) {
 	if m.provPane.cursor >= 0 && m.provPane.cursor < len(m.provPane.lists) {
 		selectedID = m.provPane.lists[m.provPane.cursor].ID
 	}
+	if source, ok := m.homeSource(); ok && len(lists) > 0 {
+		lists = m.homeLists(source, lists)
+	}
 	m.provPane.setLists(providerListsWithBrowse(m.provider, lists))
 	if m.provPane.returnID != "" && len(m.provPane.lists) > 0 {
 		selectedID = m.provPane.returnID
@@ -372,6 +376,7 @@ func (m *Model) refreshActiveProvider(tracksOnly bool) tea.Cmd {
 // resetPaneCaches forgets what the pane loaded from the active provider,
 // before the pane loads again.
 func (m *Model) resetPaneCaches() {
+	m.ensureRuntime().home.loaded = time.Time{}
 	m.clearArtworkCache()
 	nextRequest(&m.requests.catalog)
 	m.catalogBatch = catalogBatchState{}
@@ -891,6 +896,9 @@ func (m Model) selectedProviderListIsBrowseEntry() bool {
 	if m.provPane.cursor < 0 || m.provPane.cursor >= len(m.provPane.lists) {
 		return false
 	}
+	if _, ok := m.homeAction(m.provPane.lists[m.provPane.cursor].ID); ok {
+		return true
+	}
 	_, ok := providerBrowseEntryForID(m.provider, m.provPane.lists[m.provPane.cursor].ID)
 	return ok
 }
@@ -902,6 +910,9 @@ func (m *Model) openProviderList(index int) tea.Cmd {
 		return nil
 	}
 	item := m.provPane.lists[index]
+	if row, ok := m.homeAction(item.ID); ok {
+		return m.openHomeRow(row)
+	}
 	// The location offer is a question, not a list. Selecting it raises the
 	// question; nothing about the listener's location is worked out until they
 	// answer it.

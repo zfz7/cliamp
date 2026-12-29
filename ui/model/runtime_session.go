@@ -19,6 +19,7 @@ import (
 // event diffing & published snapshot, ordered provider report/favorite/rating
 // queues, track saves, and in-flight request cancel slots).
 type runtimeServices struct {
+	home                providerHome
 	ipc                 *ipcRuntimeState
 	pluginEmit          *pluginEmitState
 	pluginState         *atomic.Pointer[PluginState]

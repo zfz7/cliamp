@@ -223,6 +223,9 @@ func (m *Model) handleUIMsg(msg tea.Msg) tea.Cmd {
 		}
 		return m.refreshRadioLists()
 
+	case homeLoadedMsg:
+		return m.handleHomeLoaded(msg)
+
 	case playlistsLoadedMsg:
 		return m.handlePlaylistsLoaded(msg)
 
